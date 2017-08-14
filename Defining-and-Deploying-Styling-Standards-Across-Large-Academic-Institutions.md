@@ -12,13 +12,11 @@ In this document I will attempt to lay out an efficient processes for deploying 
 
 The University has a committee responsible for defining a set of Web Standards that all sub-organizations need to follow. This is necessary for improving the public perception of the institution, but the process of deploying mandated changes can be slow moving and difficult to implement.
 
-Standards are decided upon but the implementation by other groups is always site or app specific which means that there is serious duplication of work going on throughout the University. Larger organizations may not see this as a problem, however the cost of development and implementation by smaller orgs can be serious.
+Standards are decided upon but (unless they use Webspark) the implementation by other groups is site or app specific which means that there is serious duplication of work going on throughout the University. Larger organizations may not see this as a problem, however the cost of development and implementation by smaller orgs can be serious.
 
 Even for ASU's central development group new standards can be difficult to roll out and even more so for the University brandguide.
 
 How many thousands of hours are wasted in chasing the proper implementation of web standards across the University?
-
-The standards themselves aren't versioned or well enforced, and update notifications are almost non-existent for people who don't have a direct line to UTO or the Marketing Hub.
 
 We want to build an efficient, healthy environment for employees & students across the university to reference a centralized, accessible, extensible, and understandable resource for Web Standards.
 
