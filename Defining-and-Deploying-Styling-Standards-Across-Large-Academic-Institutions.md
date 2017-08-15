@@ -1,3 +1,13 @@
+
+> TODO 
+> 
+> * Abstract the document out for Higher Ed rather than ASU
+> * Expand 3rd layer explanation with examples
+> * Build out mini UI kit example on Github pages
+> * Write out Bower idea
+> * Separate ASU Implementation from Higher Ed, including immediate benefits and goals
+ 
+ 
 # Synopsis
 
 Arizona State University is a huge academic institution with hundreds of sub-organizations and departments. Each of the smaller entities have various use cases requiring the deployment of websites or applications in order to assist them in their completion of the University mission.
@@ -23,7 +33,7 @@ We want to build an efficient, healthy environment for employees & students acro
 Done properly, we can create a fun and efficient environment for developers to consume and contribute to the University's image. We can account for a majority of the requirements that the sub-organizations and departments have on their platforms, and we can build a development ecosystem that allows for easy optimization of the Web Standards to improve the student experience.
 
 
-## How to Web Standardize?
+# How to Web Standardize?
 
 Let's unpack that question.
 
@@ -66,12 +76,15 @@ Once we've defined the basics, what sorts of functional elements do we know ever
 
 We can define and style common elements, regions, and functional items without issue so long as we don't define a component's external spacing. The reason being that many of the available frameworks take care of spacing, and attempting to override or add our own spacing rules could create issues.(margins)
 
-## Implementation
+# Implementation
 
-> This needs to be expanded on further.
-> Give level 1 and 3 examples, as well as how a user might "fragment" the theme implementation.
+## Development Method
 
-### Development Method
+### Tools
+
+SASS simplifies the nesting requirements of the solution, and will allow groups to define their color palette in a single location. Defining reusable items through SASS keeps us inline with the "write once, use everywhere" mentality and supports easy updates as standards change.
+
+### Layers
 
 We'll tackle the styling by defining rules for the following three layers of a theme.
 
@@ -81,26 +94,67 @@ We'll tackle the styling by defining rules for the following three layers of a t
 
 Define baseline styles for #1, and then specific functional classes for #2. #3 requires HTML definitions for each component as well as associated CSS.
 
-My proposed system would use a wrapper class around semantic HTML elements at a top level, and the same including the use of pseudoselectors like __":first"__ when trying to focus of specific elements.
+One of the big considerations will be to account for variances when drilling down into pages. By using a wrapper class without any inherent style on it's own, developers will be able to fragment the theme for more granular style implementation through their own component implementations.
+
+Styles shouldn't make any assumptions about their surroundings, thus margin attributes should be avoided on the root tags of page components. ASU benefits greatly in this department because we are free to use Bootstrap for out layouts. Since Bootstrap handles placement for us we only need to worry about the components and their contents themselves.
+
+
+### The First Layer
+
+The first level of theming will serve as the base for the rest of the implementation and requires that its rules be tied directly to HTML tags. There will be no class references other than the external wrapper, and the styling should immediately be visible once a user includes the CSS.
+
+Notice that I'm defining "button" as well as ".asu-web-standard button". The CSS is defined like this to better handle conflicts between themes. For example, if button definitions were to conflict between subthemes a user could specify the wrapper class in a parent to assist with style application. This is an attempt to maximize ease of implementation, while still supporting a developers in side-stepping conflicts.
 
 ```
+html, html.asu-web-standard {
+	font: example;
+	font-size: 1em;
+}
+h1, .asu-web-standard h1 {
+	font-size: 1.6rem;
+}
+// General Button Default Behavior
+button, .asu-web-standard button {
+	background-color: maroon;
+	color: white;
+}
+
+nav, .asu-web-standard nav {
+	width: 100%;
+	background-color: grey;
+}
+```
+
+### The Second Layer
+
+The second layer is where we start to branch into the functional requirements of certain semantic elements. Most notably buttons or menu definitions.
+
+For example, we know that the first unordered list inside of a page's "nav" will be reserved for the site's main menu. We can define the top-level attributes, but we can't proceed to define the submenus at this step since we'd be making assumptions outside of those previously defined.
+
+
+```
+// Call to Action Button
 .asu-web-standard button.call-to-action {
 	background-color: blue;
 	color: white;
 }
+// Megamenu
 .asu-web-standard nav ul:first-of-type {
-	height: 57px;
 	background: grey;
 }
 ```
 
-One of the big considerations will be account for variances when drilling down into pages. By using a wrapper class without any inherent style on it's own, developers will be able to fragment the theme for more granular style implementation through their own component implementations.
 
-Styles shouldn't make any assumptions about their surroundings, thus margin attributes should be avoided on the root tags of page components.
+### The Third Layer
 
-ASU benefits greatly in this department because we are free to use Bootstrap for out layouts. Since Bootstrap handles placement for us we only need to worry about the components and their contents themselves.
+This is where we begin to branch from the "inclusiveness" that the first two phases of development have in mind. It's at this point where we begin to define our own semantics for various types of components that the institutions knows it will want to support. This includes HTML as well as CSS.
 
-### Hosting & Deployment
+Different platforms may handle the HTML differently but we want to define start defining basic requirements for the components to meet the desired standards. Some examples may include non-button buttons, hero images, calendars, etc..
+
+With the HTML and CSS defined an organization will be able to supply a UI Kit for developers, and if done properly most of the rules may be imposable upon different HTML implementations of the same elements.
+
+
+## Hosting & Deployment
 
 A Github solution would fit well for all of the "central repo" requirments, as well as provide automated emails for subscribed users when changes go out.
 
