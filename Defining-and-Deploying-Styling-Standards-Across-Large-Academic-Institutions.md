@@ -86,11 +86,11 @@ SASS simplifies the nesting requirements of the solution, and will allow groups 
 
 ### Layers
 
-We'll tackle the styling by defining rules for the following three layers of a theme.
+We'll tackle the problem by splitting up the rules into three different layers, with the goal of defining the most reusable CSS at the start and working our way towards rules and definitions that are harder to abstract. First we'll define rules that should appear immediately after including the theme, and gradually we'll make our way to actual definitions of components and their styles.
 
 1. Semantically Correct HTML page using single tags for each region/element. _ie) html, body, header, footer, nav, button, a, h1, input, label, ul, li etc.._
 2. Functionally different version of single tag elements _ie) call-to-action button, submit button, different uses for ul & li, etc.. _
-3. Complex page components built with several HTML tags, and non-semantic elements _ie) heroes, banners, megamenu submenus, non-button buttons, non-checkbox checkboxes etc.._
+3. Complex page components built with several HTML tags, and non-semantic elements. This layer(phase) of development may include JS to implement desired functionality. _ie) heroes, banners, megamenu submenus, non-button buttons, non-checkbox checkboxes etc.._
 
 Define baseline styles for #1, and then specific functional classes for #2. #3 requires HTML definitions for each component as well as associated CSS.
 
