@@ -6,6 +6,7 @@
 > * Build out mini UI kit example on Github pages
 > * Write out Bower idea
 > * Separate ASU Implementation from Higher Ed, including immediate benefits and goals
+> * Explain which layer color-palette definitions will be defined in and why. (First Layer)
  
  
 # Synopsis
