@@ -6,7 +6,7 @@ Left unchecked, exponential growth on the internet can lead to currrent and pros
 
 We want to improve the public perception of our institution by providing a unified experience across all online applications and websites.
 
-In this document I will attempt to lay out an efficient processes for deploying defined web standards across a large organization that uses a variety of platforms for as many use cases.
+In this document I will attempt to lay out a method for writing CSS rules, as well as an efficient process for deploying defined web standards across a large organization that uses a variety of platforms for as many use cases.
 
 ## Current State
 
