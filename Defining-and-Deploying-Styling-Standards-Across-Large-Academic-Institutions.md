@@ -112,8 +112,3 @@ Using AFS to host the assets would suffice however a build implementation would 
 
 * Including other scss files for css generation: https://stackoverflow.com/questions/38709630/include-scss-file-in-another-scss-file
 	* Here we can define a base SCSS file for the central platform agnostic repo, and another for Drupal specific considerations.
-
-
-## Distribution
-
-~~A centrally hosted Github repo would be easy and cost effective to set up. It is maintainable, easily referenced, can be displayed through Github Pages, which (when leveraged properly) could make any new changes immediately viewable and referenceable by the rest of the University. As Daniel said, sort of like a UI kit.~~
