@@ -52,10 +52,7 @@ __Possible Solution__: A centrally located & version-controlled repository, link
 
 University users should be able to reference the CDN directly, or clone the repo locally. Documentation could also benefit greatly from this since pages of components could be spun up to reference the CDN and would immediately reflect changes in the standards.
 
-## Assumptions
-
-1. Users will be using semantically correct HTML on their sites.
-2. Users will be following University accessibility standards.
+# Implementation
 
 Given that users will be using semantic HTML, we can start the process by designing our CSS around the base HTML elements/regions that we know every site will have.
 
@@ -77,7 +74,10 @@ Once we've defined the basics, what sorts of functional elements do we know ever
 
 We can define and style common elements, regions, and functional items without issue so long as we don't define a component's external spacing. The reason being that many of the available frameworks take care of spacing, and attempting to override or add our own spacing rules could create issues.(margins)
 
-# Implementation
+## Assumptions
+
+1. Users will be using semantically correct HTML on their sites.
+2. Users will be following University accessibility standards.
 
 ## Development Method
 
@@ -85,12 +85,21 @@ We can define and style common elements, regions, and functional items without i
 
 SASS simplifies the nesting requirements of the solution, and will allow groups to define their color palette in a single location. Defining reusable items through SASS keeps us inline with the "write once, use everywhere" mentality and supports easy updates as standards change.
 
+NPM
+
+Github
+
+AWS
+
+
 ### Layers
 
-We'll tackle the problem by splitting up the rules into three different layers, with the goal of defining the most reusable CSS at the start and working our way towards rules and definitions that are harder to abstract. First we'll define rules that should appear immediately after including the theme, and gradually we'll make our way to actual definitions of components and their styles.
+We'll tackle the problem by splitting up the rules into three different phases of development, with the goal of defining the most reusable CSS at the start and working our way towards rules and definitions that are harder to abstract. This should allow groups to start seeing changes immediately on commonly used items, and allow developers some logical progression during the creation process.
+
+First we'll define rules that should appear immediately after including the theme, and gradually we'll make our way to actual definitions of components and their styles.
 
 1. Semantically Correct HTML page using single tags for each region/element. _ie) html, body, header, footer, nav, button, a, h1, input, label, ul, li etc.._
-2. Functionally different version of single tag elements _ie) call-to-action button, submit button, different uses for ul & li, etc.. _
+2. Functionally different version of single tag elements _ie) call-to-action button, submit button, different uses for ul & li, etc.._
 3. Complex page components built with several HTML tags, and non-semantic elements. This layer(phase) of development may include JS to implement desired functionality. _ie) heroes, banners, megamenu submenus, non-button buttons, non-checkbox checkboxes etc.._
 
 Define baseline styles for #1, and then specific functional classes for #2. #3 requires HTML definitions for each component as well as associated CSS.
@@ -100,11 +109,11 @@ One of the big considerations will be to account for variances when drilling dow
 Styles shouldn't make any assumptions about their surroundings, thus margin attributes should be avoided on the root tags of page components. ASU benefits greatly in this department because we are free to use Bootstrap for out layouts. Since Bootstrap handles placement for us we only need to worry about the components and their contents themselves.
 
 
-### The First Layer
+### Phase 1
 
-The first level of theming will serve as the base for the rest of the implementation and requires that its rules be tied directly to HTML tags. There will be no class references other than the external wrapper, and the styling should immediately be visible once a user includes the CSS.
+The work done during the first phase will serve as the base for the rest of the implementation and requires that its rules be tied directly to HTML tags. There will be no class references other than the external wrapper, and we want to support single-theme implementations as well as account for the poossibility of conflicts.
 
-Notice that I'm defining "button" as well as ".asu-web-standard button". The CSS is defined like this to better handle conflicts between themes. For example, if button definitions were to conflict between subthemes a user could specify the wrapper class in a parent to assist with style application. This is an attempt to maximize ease of implementation, while still supporting a developers in side-stepping conflicts.
+Notice that I'm defining "button" as well as ".asu-web-standard button". The CSS is defined like this to better handle issues between conflicting themes. For example, if button definitions were to conflict between subthemes a user could specify the wrapper class in a parent to assist with style application. This is an attempt to maximize ease of implementation, while still supporting a developers in side-stepping conflicts.
 
 ```
 html, html.asu-web-standard {
@@ -126,7 +135,7 @@ nav, .asu-web-standard nav {
 }
 ```
 
-### The Second Layer
+### Phase 2
 
 The second layer is where we start to branch into the functional requirements of certain semantic elements. Most notably buttons or menu definitions.
 
@@ -146,7 +155,7 @@ For example, we know that the first unordered list inside of a page's "nav" will
 ```
 
 
-### The Third Layer
+### Phase 3
 
 This is where we begin to branch from the "inclusiveness" that the first two phases of development have in mind. It's at this point where we begin to define our own semantics for various types of components that the institutions knows it will want to support. This includes HTML as well as CSS.
 
@@ -163,7 +172,17 @@ A Github Pages implementation could allow an organization to define a "component
 
 Using AFS to host the assets would suffice however a build implementation would be difficult. Going full-cloud with AWS would be easy to implement and cost-effective. Once online the brandguide and any custom implementations could reference the CDN and instantly pull all changes as they're rolled out. AWS also makes it easy to trigger builds when commits reach Github, quickly deploying to their CDN.
 
+Another good deployment option would be to publish the theme to a web package manager like Bower. This would allow users to quickly download the web standard styles to their working environment or include specific versions of the standards via some script in a build process.
+
 ## Notes
 
 * Including other scss files for css generation: https://stackoverflow.com/questions/38709630/include-scss-file-in-another-scss-file
 	* Here we can define a base SCSS file for the central platform agnostic repo, and another for Drupal specific considerations.
+
+## Questions
+
+Does it make sense to design the CSS for instant results as well as to account for conflicts?
+
+If I'm a user with his own theme and I enable asu web standards, what should happen? It's the standard and should just work, correct?
+
+Should the theme be designed at a higher specificity to override other frameworks? That would require extra work though, which could create trouble. Could it create trouble?
