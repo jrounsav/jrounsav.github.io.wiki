@@ -86,11 +86,13 @@ We can define and style common elements, regions, and functional items without i
 
 SASS simplifies the nesting requirements of the solution, and will allow groups to define their color palette in a single location. Defining reusable items through SASS keeps us inline with the "write once, use everywhere" mentality and supports easy updates as standards change.
 
-NPM
+React - Allows us to define form and function in a self-contained component
 
-Github
+NPM - Upload "ASU Web Standards" package to some package manager for easy inclusion
 
-AWS
+Github - Centrally hosted repo
+
+AWS - Build process and CDN
 
 
 ### Layers
