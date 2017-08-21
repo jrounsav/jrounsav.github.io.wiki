@@ -2,7 +2,8 @@
 > TODO 
 > 
 > * Abstract the document out for Higher Ed rather than ASU
-> * Expand 3rd layer explanation with examples
+> * Expand 3rd layer explanation with examples. Use React? 
+> * Split method. Define philosophy of approach, and then define the method
 > * Build out mini UI kit example on Github pages
 > * Write out Bower idea
 > * Separate ASU Implementation from Higher Ed, including immediate benefits and goals
