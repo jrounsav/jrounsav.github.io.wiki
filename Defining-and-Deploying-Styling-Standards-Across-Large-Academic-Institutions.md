@@ -21,7 +21,7 @@ In this document I will attempt to lay out a method for writing CSS rules, as we
 
 ## Current State
 
-The University has a committee responsible for defining a set of Web Standards that all sub-organizations need to follow. This is necessary for improving the public perception of the institution, but the process of deploying mandated changes can be slow moving and difficult to implement.
+The Web Standards Committee is responsible for defining a set of styling standards that all sub-organizations need to implement on their sites/apps. This is necessary for unifying the institutions brand across all of its channels, but the process of deploying mandated changes can be slow moving and difficult to implement.
 
 Standards are decided upon but (unless they use Webspark) the implementation by other groups is site or app specific which means that there is serious duplication of work going on throughout the University. Larger organizations may not see this as a problem, however the cost of development and implementation by smaller orgs can be serious.
 
