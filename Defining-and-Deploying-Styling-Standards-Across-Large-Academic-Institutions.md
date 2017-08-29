@@ -2,7 +2,6 @@
 > TODO 
 > 
 > * Abstract the document out for Higher Ed rather than ASU
-> * Expand 3rd layer explanation with examples. Use React? 
 > * Split method. Define philosophy of approach, and then define the method
 > * Build out mini UI kit example on Github pages
 > * Write out Bower idea
@@ -166,6 +165,135 @@ Different platforms may handle the HTML differently but we want to define start 
 
 With the HTML and CSS defined an organization will be able to supply a UI Kit for developers, and if done properly most of the rules may be imposable upon different HTML implementations of the same elements.
 
+__Polymer JS__
+
+I went back and forth on this one a lot. How do we best define the form, function and style of the components that we're going to use across all of our sites and apps?
+
+Polymer JS allows us to do this easily by abstracting the more intensive pieces of Web Component development. In a single file, and with a littl knnow-how we can aggregate everything into a reusable and easy-to-understand component.
+
+Example:
+
+```
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../src/components/paper-button/paper-button.html">
+
+<dom-module id="call-to-action">
+  <template>
+    <!-- Style -->
+    <style>
+      :host {
+        background-color: cornflowerblue;
+        color: white;
+        border: 1px solid transparent;
+        border-radius: 0.25em;
+        cursor: pointer;
+        display: inline-block;
+        font-size: 1em;
+        font-weight: normal;
+        line-height: 1.44;
+        margin-bottom: 0;
+        padding: 0.375em 1.1875em;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+    </style>
+    
+    <!-- Template -->
+    <a>{{label}}</a>
+  </template>
+  <!-- JS -->
+  <script>
+    Polymer({
+      is: 'call-to-action',
+      properties: {
+        label: {
+          type: String,
+          value: ''
+        }
+      }
+    });
+  </script>
+</dom-module>
+```
+There's a lot going on there. Some includes, styling, template, and script.
+
+It's a simple example but with polymer we can support 2 way data binding on any custom element, and pass data into the component to tweak the functionality.
+
+Because it's so close to a stock web component it will also scale across many types of implementations, Java apps included.
+
+Another Example:
+
+```
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="request-for-information">
+  <template>
+    <!-- Style -->
+    <style>
+      
+    </style>
+    
+    <!-- Template -->  
+    <form action="{{destination}}" method="post">
+      <div>
+        <label for="program">Program</label>
+        <input id="program" name="Program">
+      </div>
+      <div>
+        <label for="college">College</label>
+        <input id="college" name="College">
+      </div>
+      <div>
+        <label for="first">First Name</label>
+        <input id="first" name="FirstName">
+      </div>
+      <div>
+        <label for="last">Last Name</label>
+        <input id="last" name="LastName">
+      </div>
+      <div>
+        <label for="level">Prospect Level</label>
+        <input id="level" name="ProspectLevel">
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="Email">
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" name="Phone">
+      </div>
+      <div>
+        <label for="birthdate">Birthdate</label>
+        <input id="birthdate" name="Birthdate">
+      </div>
+      <div>
+        <input type="submit" value="Request Info">
+      </div>
+    </form>
+  </template>
+  <!-- JS -->
+  <script>
+    Polymer({
+      is: 'request-for-information',
+      properties: {
+        destination: {
+          type: String,
+          value: ''
+        }
+      }
+    });
+  </script>
+</dom-module>
+```
+This is another simple example, and while it may lack styling it is still very neat. We can define forms, RFI in this case, and distribute them in the form of web components. If an endpoint exists (RFI API) then we can scale the RFI solution across all platforms!
+
+This is a working example with a local copy of the RFI API, so users can actually generate and deploy this form with only a single tag as follows.
+
+```
+<request-for-information destination="http://localhost/git/jrounsav/webspark/asu_rfi/api/request"></request-for-information>
+```
 
 ## Hosting & Deployment
 
