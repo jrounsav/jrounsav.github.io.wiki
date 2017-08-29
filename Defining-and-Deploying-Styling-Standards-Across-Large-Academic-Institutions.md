@@ -2,6 +2,7 @@
 > TODO 
 > 
 > * Abstract the document out for Higher Ed rather than ASU
+> * Expand 3rd layer explanation with examples. Use React? 
 > * Split method. Define philosophy of approach, and then define the method
 > * Build out mini UI kit example on Github pages
 > * Write out Bower idea
@@ -221,6 +222,14 @@ There's a lot going on there. Some includes, styling, template, and script.
 It's a simple example but with polymer we can support 2 way data binding on any custom element, and pass data into the component to tweak the functionality.
 
 Because it's so close to a stock web component it will also scale across many types of implementations, Java apps included.
+
+The implementation by non-polymer users is pretty simple as it only requires users to add the newly defined tag from the above code.
+
+```
+<call-to-action label="Join us now"></call-to-action>
+```
+
+Notice that the label is set to "Join us now". That value will be pulled into the template above and used to populate the call to action anchor.
 
 Another Example:
 
